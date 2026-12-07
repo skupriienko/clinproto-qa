@@ -1,28 +1,73 @@
 # symbiotic-clinical-protocol-qa
 
-> **NON-MEDICAL SOFTWARE-QA DISCLAIMER:** This tool is strictly a deterministic software quality-assurance (QA) rule-table and finite-state-machine (FSM) verifier for synthetic/test HL7 FHIR JSON structures (`PlanDefinition`, `DetectedIssue`, dosage boundary tables, and milestone FSMs). It does **not** provide medical advice, clinical diagnosis, or treatment recommendations.
+[![CI](https://github.com/skupriienko/symbiotic-clinical-protocol-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/symbiotic-clinical-protocol-qa/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-Zero-dependency OSS Apache-2.0 protocol QA toolkit consolidating two BWI concepts:
+Zero-dependency FHIR plan schema QA, deterministic dosage boundary checker, milestone FSM verifier, and protocol audit engine.
 
-1. **Symbiotic Healer QA (#176)** — Deterministic rule-table verifier for HL7 FHIR `PlanDefinition` / `DetectedIssue` contraindication matrices, pairwise interaction rules, and dosage range boundary checks.
-2. **Project Avatar FSM (#159)** — Longitudinal recovery milestone FSM consistency verifier checking state reachability, terminal-state deadlock, invalid durations, and monotonic progression invariants.
+> **Non-Diagnostic Software Engineering QA Disclaimer:** This library performs **syntactic, schema, boundary, and finite-state-machine verification** on software protocol payloads (such as FHIR-like JSON structures and configuration tables). It is strictly a software engineering QA tool and **does not** provide medical advice, clinical decision support, or patient diagnosis.
 
-## Quick Start
+## Why It Exists & Architecture
 
-```bash
-PYTHONPATH=src python -m symbiotic_clinical_protocol_qa.cli fhir-qa --input plan.json
-PYTHONPATH=src python -m symbiotic_clinical_protocol_qa.cli dosage-check --input regimen.json
-PYTHONPATH=src python -m symbiotic_clinical_protocol_qa.cli milestone-fsm --input fsm.json
-PYTHONPATH=src python -m symbiotic_clinical_protocol_qa.cli protocol-audit --input bundle.json
+Healthcare software pipelines integrate heterogeneous protocol schemas, numeric range configs, and multi-step workflow state machines where malformed payloads or invalid state transitions can break downstream integrations. `symbiotic-clinical-protocol-qa` provides deterministic, zero-dependency structural QA gates for protocol JSON artifacts.
 
-# Start Stdio MCP Server (protocolVersion 2026-07-28)
-PYTHONPATH=src python -m symbiotic_clinical_protocol_qa.mcp_server
-```
+### Module Layout
 
-## Verification
+- `engine.py` — Deterministic FHIR plan schema QA, numeric dosage boundary checks, milestone FSM validation, and composite protocol audit.
+- `models.py` — Typed QA findings, boundary reports, and FSM transition models.
+- `cli.py` & `mcp_server.py` — CLI (`fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`) and MCP server.
+
+## Installation
 
 ```bash
-PYTHONPATH=src pytest -W error
-ruff check .
-mypy --strict src
+pip install "git+https://github.com/skupriienko/symbiotic-clinical-protocol-qa.git"
 ```
+
+## Quickstart
+
+### CLI
+
+```bash
+symbiotic-clinical-protocol-qa fhir-qa --input plan.json
+symbiotic-clinical-protocol-qa dosage-check --input bounds.json
+symbiotic-clinical-protocol-qa protocol-audit --input bundle.json
+```
+
+Available CLI subcommands: `fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`.
+
+### Python API
+
+```python
+from symbiotic_clinical_protocol_qa.engine import verify_fhir_plan_qa, verify_milestone_fsm
+
+qa = verify_fhir_plan_qa({"resourceType": "CarePlan", "status": "active", "intent": "plan"})
+print(qa)
+```
+
+### MCP Server (Stdio JSON-RPC 2.0)
+
+```json
+{
+  "mcpServers": {
+    "symbiotic-clinical-protocol-qa": {
+      "command": "symbiotic-clinical-protocol-qa-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Exposed MCP tools: `verify_fhir_plan_qa`, `check_dosage_boundaries`, `verify_milestone_fsm`, `run_protocol_qa_audit`, `check_license_status`.
+
+All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+
+## Development & Verification
+
+```bash
+pytest -q
+```
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## License
+
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

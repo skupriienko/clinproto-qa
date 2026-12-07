@@ -6,3 +6,10 @@ __pycache__/
 .ruff_cache/
 dist/
 build/
+
+.hypothesis/
+target/
+rust/target/
+.coverage
+*.so
+.env

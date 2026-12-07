@@ -26,6 +26,12 @@ classifiers = [
 symbiotic-clinical-protocol-qa = "symbiotic_clinical_protocol_qa.cli:main"
 symbiotic-clinical-protocol-qa-mcp = "symbiotic_clinical_protocol_qa.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa"
+Repository = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa.git"
+Interactive_Lab = "https://skupriienko.github.io/symbiotic-clinical-protocol-qa/"
+Issues = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
