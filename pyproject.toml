@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symbiotic-clinical-protocol-qa"
+version = "0.1.0"
+description = "OSS Apache-2.0 Non-Diagnostic Software-QA Rule-Table Verifier for HL7 FHIR PlanDefinition/DetectedIssue Contraindication Matrices, Dosage Range Boundaries, and Recovery Milestone FSM Consistency."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "TOKQOR Systems" }
+]
+keywords = ["fhir", "qa", "protocol-verifier", "fsm", "rule-table", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+symbiotic-clinical-protocol-qa = "symbiotic_clinical_protocol_qa.cli:main"
+symbiotic-clinical-protocol-qa-mcp = "symbiotic_clinical_protocol_qa.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
