@@ -1,4 +1,4 @@
-"""symbiotic-clinical-protocol-qa: Non-diagnostic FHIR & Milestone FSM QA."""
+"""clinproto-qa: Non-diagnostic FHIR & Milestone FSM QA."""
 from __future__ import annotations
 
 from .engine import check_license_status, run_protocol_qa_audit
@@ -13,3 +13,5 @@ __all__ = [
     "verify_fhir_plan",
     "verify_milestone_fsm",
 ]
+
+__version__ = "0.1.1"

@@ -1,9 +1,9 @@
 ---
-name: symbiotic-clinical-protocol-qa
+name: clinproto-qa
 description: OSS Apache-2.0 Non-Diagnostic Software-QA Rule-Table Verifier for HL7 FHIR PlanDefinition/DetectedIssue Contraindication Matrices, Dosage Boundaries, and Milestone FSMs.
 ---
 
-# symbiotic-clinical-protocol-qa
+# clinproto-qa
 
 **Disclaimer:** Strictly non-diagnostic software-QA verifier for synthetic HL7 FHIR rule tables and milestone FSMs; not a medical device or clinical advisor.
 
@@ -11,19 +11,19 @@ description: OSS Apache-2.0 Non-Diagnostic Software-QA Rule-Table Verifier for H
 
 ```bash
 # Verify FHIR PlanDefinition/DetectedIssue structure & contraindication matrix
-symbiotic-clinical-protocol-qa fhir-qa --input plan.json
+clinproto-qa fhir-qa --input plan.json
 
 # Verify dosage range boundaries and pairwise interaction rule tables
-symbiotic-clinical-protocol-qa dosage-check --input regimen.json
+clinproto-qa dosage-check --input regimen.json
 
 # Verify longitudinal milestone FSM reachability, cycles, and durations
-symbiotic-clinical-protocol-qa milestone-fsm --input fsm.json
+clinproto-qa milestone-fsm --input fsm.json
 
 # Run full integrated protocol QA audit
-symbiotic-clinical-protocol-qa protocol-audit --input bundle.json
+clinproto-qa protocol-audit --input bundle.json
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-symbiotic-clinical-protocol-qa-mcp
+clinproto-qa-mcp
 ```
 
 ## Consolidated Capabilities

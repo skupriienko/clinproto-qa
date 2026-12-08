@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "symbiotic-clinical-protocol-qa"
-version = "0.1.0"
-description = "OSS Apache-2.0 Non-Diagnostic Software-QA Rule-Table Verifier for HL7 FHIR PlanDefinition/DetectedIssue Contraindication Matrices, Dosage Range Boundaries, and Recovery Milestone FSM Consistency."
+name = "clinproto-qa"
+version = "0.1.1"
+description = "Catch clinical protocol defects before execution: deterministic HL7 FHIR PlanDefinition/DetectedIssue validator, numeric dosage & interaction boundary checker, and milestone FSM deadlock/reachability auditor."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -23,14 +23,14 @@ classifiers = [
 ]
 
 [project.scripts]
-symbiotic-clinical-protocol-qa = "symbiotic_clinical_protocol_qa.cli:main"
-symbiotic-clinical-protocol-qa-mcp = "symbiotic_clinical_protocol_qa.mcp_server:main"
+clinproto-qa = "clinproto_qa.cli:main"
+clinproto-qa-mcp = "clinproto_qa.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa"
-Repository = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa.git"
-Interactive_Lab = "https://skupriienko.github.io/symbiotic-clinical-protocol-qa/"
-Issues = "https://github.com/skupriienko/symbiotic-clinical-protocol-qa/issues"
+Homepage = "https://github.com/skupriienko/clinproto-qa"
+Repository = "https://github.com/skupriienko/clinproto-qa.git"
+Interactive_Lab = "https://skupriienko.github.io/clinproto-qa/"
+Issues = "https://github.com/skupriienko/clinproto-qa/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

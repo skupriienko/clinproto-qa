@@ -1,7 +1,7 @@
 """Unit tests for FHIR QA rule-table verifier, dosage bounds, and milestone FSM."""
 from __future__ import annotations
 
-from symbiotic_clinical_protocol_qa import (
+from clinproto_qa import (
     NON_DIAGNOSTIC_DISCLAIMER,
     check_dosage_boundaries,
     run_protocol_qa_audit,

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import random
 
-from symbiotic_clinical_protocol_qa import (
+from clinproto_qa import (
     check_dosage_boundaries,
     verify_fhir_plan,
     verify_milestone_fsm,

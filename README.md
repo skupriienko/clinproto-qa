@@ -1,73 +1,70 @@
-# symbiotic-clinical-protocol-qa
+# clinproto-qa
 
-[![CI](https://github.com/skupriienko/symbiotic-clinical-protocol-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/symbiotic-clinical-protocol-qa/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
+[![CI](https://github.com/skupriienko/clinproto-qa/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/clinproto-qa/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-Zero-dependency FHIR plan schema QA, deterministic dosage boundary checker, milestone FSM verifier, and protocol audit engine.
-
-> **Non-Diagnostic Software Engineering QA Disclaimer:** This library performs **syntactic, schema, boundary, and finite-state-machine verification** on software protocol payloads (such as FHIR-like JSON structures and configuration tables). It is strictly a software engineering QA tool and **does not** provide medical advice, clinical decision support, or patient diagnosis.
-
-## Why It Exists & Architecture
-
-Healthcare software pipelines integrate heterogeneous protocol schemas, numeric range configs, and multi-step workflow state machines where malformed payloads or invalid state transitions can break downstream integrations. `symbiotic-clinical-protocol-qa` provides deterministic, zero-dependency structural QA gates for protocol JSON artifacts.
-
-### Module Layout
-
-- `engine.py` — Deterministic FHIR plan schema QA, numeric dosage boundary checks, milestone FSM validation, and composite protocol audit.
-- `models.py` — Typed QA findings, boundary reports, and FSM transition models.
-- `cli.py` & `mcp_server.py` — CLI (`fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`) and MCP server.
+Catch clinical protocol defects before execution: deterministic HL7 FHIR PlanDefinition/DetectedIssue validator, numeric dosage & interaction boundary checker, and milestone FSM deadlock/reachability auditor.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/symbiotic-clinical-protocol-qa.git"
+pip install -e .
 ```
 
 ## Quickstart
 
-### CLI
+Run the verified quickstart script:
 
 ```bash
-symbiotic-clinical-protocol-qa fhir-qa --input plan.json
-symbiotic-clinical-protocol-qa dosage-check --input bounds.json
-symbiotic-clinical-protocol-qa protocol-audit --input bundle.json
+python examples/quickstart.py
+clinproto-qa --help
 ```
-
-Available CLI subcommands: `fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`.
-
-### Python API
 
 ```python
-from symbiotic_clinical_protocol_qa.engine import verify_fhir_plan_qa, verify_milestone_fsm
+"""Quickstart example for clinproto-qa."""
+from clinproto_qa import check_dosage_boundaries, verify_fhir_plan, verify_milestone_fsm
 
-qa = verify_fhir_plan_qa({"resourceType": "CarePlan", "status": "active", "intent": "plan"})
-print(qa)
+plan = verify_fhir_plan({
+    "resourceType": "PlanDefinition",
+    "id": "p1",
+    "status": "active",
+    "action": [{"code": [{"text": "Screen"}]}],
+})
+assert plan["passed"] is True
+
+dosage = check_dosage_boundaries(
+    regimen=[{"agent": "med_a", "dose_mg": 50}],
+    bounds_table={"med_a": {"min_mg": 10, "max_mg": 100}},
+)
+assert dosage["passed"] is True
+
+fsm = verify_milestone_fsm({
+    "states": ["start", "done"],
+    "initial_state": "start",
+    "terminal_states": ["done"],
+    "transitions": [{"from": "start", "to": "done", "duration_days": 1}],
+})
+assert fsm["passed"] is True
+print("clinproto-qa quickstart OK:", plan["passed"], dosage["passed"], fsm["passed"])
 ```
 
-### MCP Server (Stdio JSON-RPC 2.0)
+## Technical Architecture & Specialist Reference
 
-```json
-{
-  "mcpServers": {
-    "symbiotic-clinical-protocol-qa": {
-      "command": "symbiotic-clinical-protocol-qa-mcp",
-      "args": []
-    }
-  }
-}
-```
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-Exposed MCP tools: `verify_fhir_plan_qa`, `check_dosage_boundaries`, `verify_milestone_fsm`, `run_protocol_qa_audit`, `check_license_status`.
+| Component | Responsibility |
+| :--- | :--- |
+| `engine.py` / submodules | FHIR PlanDefinition QA (`verify_fhir_plan`), dosage boundary & interaction checker (`check_dosage_boundaries`), milestone FSM verifier (`verify_milestone_fsm`), unified audit (`run_protocol_qa_audit`). |
+| `cli.py` & `mcp_server.py` | CLI (`fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`) and MCP server. |
 
-All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+- **CLI subcommands:** `fhir-qa`, `dosage-check`, `milestone-fsm`, `protocol-audit`
+- **MCP server:** `clinproto-qa-mcp` (stdio JSON-RPC 2.0)
 
-## Development & Verification
+## When NOT to Use
 
-```bash
-pytest -q
-```
+- You are making clinical diagnoses, prescribing decisions, or operating a regulated EHR/medical device.
+- You need live HL7 FHIR server terminology validation (SNOMED/RxNorm lookup).
+- You want probabilistic clinical trial simulation.
 
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+## Maintainer
 
-## License
-
-Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

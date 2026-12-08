@@ -1,4 +1,4 @@
-"""CLI entrypoint for symbiotic-clinical-protocol-qa."""
+"""CLI entrypoint for clinproto-qa."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ def _read_json(path: str) -> Any:
 def build_parser() -> argparse.ArgumentParser:
     """Build CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="symbiotic-clinical-protocol-qa",
+        prog="clinproto-qa",
         description="Non-diagnostic HL7 FHIR rule-table & recovery milestone FSM QA verifier.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

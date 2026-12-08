@@ -5,8 +5,8 @@ import io
 import json
 from pathlib import Path
 
-from symbiotic_clinical_protocol_qa.cli import main as cli_main
-from symbiotic_clinical_protocol_qa.mcp_server import (
+from clinproto_qa.cli import main as cli_main
+from clinproto_qa.mcp_server import (
     MAX_STDIN_LINE_BYTES,
     PROTOCOL_VERSION,
     serve_stdio,

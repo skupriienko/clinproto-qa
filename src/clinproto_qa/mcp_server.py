@@ -9,8 +9,8 @@ from .engine import check_license_status, run_protocol_qa_audit
 from .fhir_qa import check_dosage_boundaries, verify_fhir_plan
 from .milestone_fsm import verify_milestone_fsm
 
-SERVER_NAME = "symbiotic-clinical-protocol-qa-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "clinproto-qa-mcp"
+SERVER_VERSION = "0.1.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 
@@ -199,7 +199,7 @@ def serve_stdio(stdin: TextIO | None = None, stdout: TextIO | None = None) -> in
 
 
 def main() -> int:
-    """Entrypoint for symbiotic-clinical-protocol-qa-mcp."""
+    """Entrypoint for clinproto-qa-mcp."""
     return serve_stdio()
 
 
