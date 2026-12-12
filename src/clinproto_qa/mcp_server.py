@@ -10,7 +10,7 @@ from .fhir_qa import check_dosage_boundaries, verify_fhir_plan
 from .milestone_fsm import verify_milestone_fsm
 
 SERVER_NAME = "clinproto-qa-mcp"
-SERVER_VERSION = "0.1.1"
+SERVER_VERSION = "0.1.2"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

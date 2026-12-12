@@ -14,4 +14,4 @@ __all__ = [
     "verify_milestone_fsm",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

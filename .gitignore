@@ -13,3 +13,10 @@ rust/target/
 .coverage
 *.so
 .env
+
+*$py.class
+.mutmut-cache
+mutants/
+htmlcov/
+.venv/
+venv/
