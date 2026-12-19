@@ -1,4 +1,5 @@
 """Longitudinal recovery milestone FSM consistency verifier (#159 Project Avatar)."""
+
 from __future__ import annotations
 
 from collections import deque
@@ -52,9 +53,7 @@ def verify_milestone_fsm(fsm: dict[str, Any]) -> dict[str, Any]:
                     queue.append(nxt)
 
     unreachable = sorted(s for s in states if s not in reachable)
-    deadlocks = sorted(
-        s for s in reachable if s not in terminal and len(adj.get(s, [])) == 0
-    )
+    deadlocks = sorted(s for s in reachable if s not in terminal and len(adj.get(s, [])) == 0)
     reachable_terminals = sorted(s for s in terminal if s in reachable)
 
     if unreachable:

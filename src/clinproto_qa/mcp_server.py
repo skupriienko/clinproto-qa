@@ -1,4 +1,5 @@
 """Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28)."""
+
 from __future__ import annotations
 
 import json

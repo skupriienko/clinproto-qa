@@ -1,4 +1,5 @@
 """clinproto-qa: Non-diagnostic FHIR & Milestone FSM QA."""
+
 from __future__ import annotations
 
 from .engine import check_license_status, run_protocol_qa_audit

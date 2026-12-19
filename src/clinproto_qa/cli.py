@@ -1,4 +1,5 @@
 """CLI entrypoint for clinproto-qa."""
+
 from __future__ import annotations
 
 import argparse

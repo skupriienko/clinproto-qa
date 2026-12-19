@@ -21,14 +21,17 @@ clinproto-qa --help
 
 ```python
 """Quickstart example for clinproto-qa."""
+
 from clinproto_qa import check_dosage_boundaries, verify_fhir_plan, verify_milestone_fsm
 
-plan = verify_fhir_plan({
-    "resourceType": "PlanDefinition",
-    "id": "p1",
-    "status": "active",
-    "action": [{"code": [{"text": "Screen"}]}],
-})
+plan = verify_fhir_plan(
+    {
+        "resourceType": "PlanDefinition",
+        "id": "p1",
+        "status": "active",
+        "action": [{"code": [{"text": "Screen"}]}],
+    }
+)
 assert plan["passed"] is True
 
 dosage = check_dosage_boundaries(
@@ -37,12 +40,14 @@ dosage = check_dosage_boundaries(
 )
 assert dosage["passed"] is True
 
-fsm = verify_milestone_fsm({
-    "states": ["start", "done"],
-    "initial_state": "start",
-    "terminal_states": ["done"],
-    "transitions": [{"from": "start", "to": "done", "duration_days": 1}],
-})
+fsm = verify_milestone_fsm(
+    {
+        "states": ["start", "done"],
+        "initial_state": "start",
+        "terminal_states": ["done"],
+        "transitions": [{"from": "start", "to": "done", "duration_days": 1}],
+    }
+)
 assert fsm["passed"] is True
 print("clinproto-qa quickstart OK:", plan["passed"], dosage["passed"], fsm["passed"])
 ```

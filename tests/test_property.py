@@ -1,4 +1,5 @@
 """Property-based invariant tests for FHIR QA, dosage bounds, and milestone FSM."""
+
 from __future__ import annotations
 
 import random
