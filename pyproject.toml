@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=75.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinproto-qa"
+version = "0.1.2"
+description = "Catch clinical protocol defects before execution: deterministic HL7 FHIR PlanDefinition/DetectedIssue validator, numeric dosage & interaction boundary checker, and milestone FSM deadlock/reachability auditor."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "Serhii Kupriienko" }
+]
+keywords = ["fhir", "qa", "protocol-verifier", "fsm", "rule-table", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.scripts]
+clinproto-qa = "clinproto_qa.cli:main"
+clinproto-qa-mcp = "clinproto_qa.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/clinproto-qa"
+Repository = "https://github.com/skupriienko/clinproto-qa.git"
+Interactive_Lab = "https://skupriienko.github.io/clinproto-qa/"
+Issues = "https://github.com/skupriienko/clinproto-qa/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.setuptools.package-data]
+clinproto_qa = ["py.typed"]
